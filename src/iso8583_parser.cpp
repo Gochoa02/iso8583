@@ -13,66 +13,28 @@ Iso8583Parser::FieldTable Iso8583Parser::nibss_fields() {
     table[2]   = {FieldFormat::llvar,  19};  // Primary Account Number (PAN) - n..19
     table[3]   = {FieldFormat::fixed,   6};  // Processing Code - n 6
     table[4]   = {FieldFormat::fixed,  12};  // Amount, Transaction - n 12
-    table[5]   = {FieldFormat::fixed,  12};  // Amount, Settlement - n 12
     table[7]   = {FieldFormat::fixed,  10};  // Transmission Date & Time (MMDDhhmmss) - n 10
-    table[9]   = {FieldFormat::fixed,   8};  // Conversion Rate, Settlement - n 8
 
     table[11]  = {FieldFormat::fixed,   6};  // Systems Trace Audit Number (STAN) - n 6
     table[12]  = {FieldFormat::fixed,   6};  // Time, Local Transaction (hhmmss) - n 6
     table[13]  = {FieldFormat::fixed,   4};  // Date, Local Transaction (MMDD) - n 4
     table[14]  = {FieldFormat::fixed,   4};  // Date, Expiration (YYMM) - n 4
-    table[15]  = {FieldFormat::fixed,   4};  // Date, Settlement (MMDD) - n 4
-    table[16]  = {FieldFormat::fixed,   4};  // Date, Conversion (MMDD) - n 4
     table[18]  = {FieldFormat::fixed,   4};  // Merchant Category Code (MCC) - n 4
 
     table[22]  = {FieldFormat::fixed,   3};  // Point of Service Entry Mode - n 3
-    table[23]  = {FieldFormat::fixed,   3};  // Application PAN Sequence Number - n 3
     table[25]  = {FieldFormat::fixed,   2};  // Point of Service Condition Code - n 2
-    table[26]  = {FieldFormat::fixed,   2};  // Point of Service Capture Code - n 2
-    table[28]  = {FieldFormat::fixed,   9};  // Amount, Transaction Fee (x+n 8) - an 9
-    table[29]  = {FieldFormat::fixed,   9};  // Amount, Settlement Fee (x+n 8) - an 9
 
-    table[30]  = {FieldFormat::fixed,   9};  // Amount, Transaction Processing Fee (x+n 8) - an 9
-    table[31]  = {FieldFormat::fixed,   9};  // Amount, Settlement Processing Fee (x+n 8) - an 9
     table[32]  = {FieldFormat::llvar,  11};  // Acquiring Institution ID Code - n..11
-    table[33]  = {FieldFormat::llvar,  11};  // Forwarding Institution ID Code - n..11
     table[35]  = {FieldFormat::llvar,  37};  // Track 2 Data - z..37
     table[37]  = {FieldFormat::fixed,  12};  // Retrieval Reference Number (RRN) - an 12
-    table[38]  = {FieldFormat::fixed,   6};  // Authorization Identification Response - an 6
     table[39]  = {FieldFormat::fixed,   2};  // Response Code - an 2
 
-    table[40]  = {FieldFormat::fixed,   3};  // Service Restriction Code - an 3
     table[41]  = {FieldFormat::fixed,   8};  // Card Acceptor Terminal ID - ans 8
     table[42]  = {FieldFormat::fixed,  15};  // Card Acceptor ID Code - ans 15
-    table[43]  = {FieldFormat::fixed,  40};  // Card Acceptor Name/Location - ans 40
-    table[44]  = {FieldFormat::llvar,  25};  // Additional Response Data - an..25
-    table[45]  = {FieldFormat::llvar,  76};  // Track 1 Data - an..76
-    table[48]  = {FieldFormat::lllvar, 999}; // Additional Data - Private - ans...999
     table[49]  = {FieldFormat::fixed,   3};  // Currency Code, Transaction - n 3
 
-    table[50]  = {FieldFormat::fixed,   3};  // Currency Code, Settlement - n 3
-    table[52]  = {FieldFormat::fixed,  16};  // PIN Data (64-bit block as 16 ASCII-hex chars)
-    table[53]  = {FieldFormat::fixed,  96};  // Security Related Control Information - n 16
-    table[54]  = {FieldFormat::lllvar, 120}; // Additional Amounts - an...120
     table[55]  = {FieldFormat::lllvar, 510}; // ICC System Related Data (EMV) - ans...255
-    table[58]  = {FieldFormat::llvar,  11};  // Authorizing Agent Institution ID - n..11
-    table[59]  = {FieldFormat::lllvar, 255}; // Echo / Transport Data - ans...999
-
-    table[60]  = {FieldFormat::lllvar, 999}; // Payment Information - ans...999
-    table[62]  = {FieldFormat::lllvar, 999}; // Private Management Data 1 (CTMS) - ans...999
-    table[63]  = {FieldFormat::lllvar, 999}; // Private Management Data 2 - ans...999
-    table[64]  = {FieldFormat::fixed,  64};  // Primary MAC (64-bit block as 16 ASCII-hex chars)
-    table[67]  = {FieldFormat::fixed,   2};  // Extended Payment Code - n 2
-
-    table[90]  = {FieldFormat::fixed,  42};  // Original Data Elements - n 42
-    table[95]  = {FieldFormat::fixed,  42};  // Replacement Amounts - an 42
-    table[98]  = {FieldFormat::fixed,  25};  // Replacement Amounts - an 42
-    table[100] = {FieldFormat::llvar,  11};  // Receiving Institution ID Code - n..11
-    table[102] = {FieldFormat::llvar,  28};  // Account Identification 1 - ans..28
-    table[103] = {FieldFormat::llvar,  28};  // Account Identification 2 - ans..28
     table[123] = {FieldFormat::lllvar,  15}; // POS Data Code - an...15
-    table[124] = {FieldFormat::lllvar, 999}; // NFC / Near Field Communication Data - ans...255
-    table[128] = {FieldFormat::fixed,  64};  // Secondary MAC (64-bit block as 16 ASCII-hex chars)
 
     return table;
 }
