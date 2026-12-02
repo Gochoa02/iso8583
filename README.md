@@ -1,36 +1,30 @@
-# ISO8583
-GATEWAY SKELETON - TCP Payment Proxy
+# Week 10, Day 3 — ISO 8583 Parser (C++17)
 
-Compiler: g++
-APIs: POSIX sockets
+## Build
 
-## Instructions
-From the project folder containing gateway.cpp and logger.hpp:
+```sh
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+## Questions
 
-g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -pthread gateway.cpp -o gateway
++ A FIXED field contains only five bytes, but its specification requires six. Why is it unsafe to call substr(offset, 6) without first checking the remaining length? Describe a safe bounds check. 
 
-then, for testing:
+substr() doesnt throw an error when there is less than 6 bytes, it will return a 5 byte string instead. A safe bounds check's purpose is to make sure there are enough bytes to read considering the offset in account.
 
-python3 test_gateway.py --gateway-cmd './gateway {listen} {authorizer}'
++ Why can if (offset + length > wire.size()) be an unsafe bounds check when offset and length use std::size_t? Write an equivalent check that avoids integer overflow.
 
-or for usage:
+size_t is unsigned, if you go over its limit it will wrap around its max value to a tiny number, bypassing the check. If (offset > wire.size() || length > wire.size() - offset)
 
-./gateway <listen_ip:port> <authorizer_ip:port>
++ A function copies 24 incoming bytes into char buffer[16]. Explain the memory-safety violation and how memory corruption might, under some conditions, lead to arbitrary code execution. Name one coding-level defense.
 
-## CONNECTION OWNERSHIP & CONCURRENCY
+The remaining 8 bytes get written past the end of the buffer, they overwrite adjacent variables, pointers and addresses. Always make sure of the capacity available befor writing into it.
 
-The main thread creates, binds, and listens on a single listening socket wrapped in an RAII UniqueFd guard. It runs an infinite accept() loop.
-For each accepted client, the main thread spawns a separate thread for this client. Inside each thread, poll() monitors both sockets, recv() reads the available chink and send_all() loops until every byte is written.
++ A parser allocates std::vector<char> buffer(32) and then calls std::memcpy(buffer.data(), input, declared_length), where declared_length comes from the incoming message. Identify the buffer overflow risk and explain which checks must happen before the copy.
 
+It comes from the incoming message having fewer bytes than declared_length. Make sure the destination fits and the source has enough bytes.
 
++ A developer writes std::printf(received_text) to log an ISO 8583 field. Explain how an attacker could abuse this format-string injection mistake. Why is std::printf("%s", received_text) safer, and what additional precautions are needed when logging untrusted strings?
 
-test_p1_authorization (__main__.GatewayCase.test_p1_authorization) ... ok
-test_p2_reuse_connection (__main__.GatewayCase.test_p2_reuse_connection) ... ok
-test_p3_two_clients (__main__.GatewayCase.test_p3_two_clients) ... ok
-test_p4_reconnect (__main__.GatewayCase.test_p4_reconnect) ... ok
-test_p5_binary_bytes (__main__.GatewayCase.test_p5_binary_bytes) ... ok
-
-----------------------------------------------------------------------
-Ran 5 tests in 1.287s
-
-OK
+the first one allows format specifiers that may be included inside the message and the second one has it hardcoded, so its forced to treat the whole variable as plain character data.

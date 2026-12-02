@@ -1,0 +1,6 @@
+parser_fixed 24 0.000455415
+parser_llvar 19 0.000511444
+parser_lllvar 14 0.000342192
+parser_bitmap 4 0.00115607
+parser_message 2 0.00254237
+---
