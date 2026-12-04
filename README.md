@@ -1,30 +1,51 @@
-# Week 10, Day 3 — ISO 8583 Parser (C++17)
+# ISO 8583 - Week 10 Day 4 - Student starter
 
-## Build
+This is the **complete Day 3 TCP gateway and 57-DE NIBSS parser**, extended with an
+**unfinished Day 4 SQLite RAII wrapper**. You must implement the wrapper and use it
+to persist financial operations. The TCP gateway remains a transparent proxy;
+it must not fabricate responses, apply merchant authorization rules, or change
+forwarded data. See `../worksheet/DAY04_START_HERE.md` and the PDF worksheet
+in that same directory.
+
+## What's provided
+
+- Fully working `gateway`, `session`, `logger`, `iso8583_parser` modules
+- `include/database.hpp`, `src/database.cpp` with method bodies marked TODO
+- `schema.sql` plus `tools/init_database.py` to provision a test database
+- Public TCP and persistence acceptance suites
+- Worksheet with general SQL questions and an SQLite C API quick reference
+
+## Start
 
 ```sh
-cmake -S . -B build
-cmake --build build
+cmake -S . -B build -DBUILD_TESTING=ON
+cmake --build build -j2
 ctest --test-dir build --output-on-failure
+python3 tools/init_database.py --db /tmp/day04.sqlite --reset
+ISO8583_DB_PATH=/tmp/day04.sqlite ./build/gateway 127.0.0.1:8500 127.0.0.1:8501
 ```
-## Questions
 
-+ A FIXED field contains only five bytes, but its specification requires six. Why is it unsafe to call substr(offset, 6) without first checking the remaining length? Describe a safe bounds check. 
+Run the existing gateway regression:
 
-substr() doesnt throw an error when there is less than 6 bytes, it will return a 5 byte string instead. A safe bounds check's purpose is to make sure there are enough bytes to read considering the offset in account.
+```sh
+python3 tests/test_gateway_integration.py --gateway ./build/gateway
+```
 
-+ Why can if (offset + length > wire.size()) be an unsafe bounds check when offset and length use std::size_t? Write an equivalent check that avoids integer overflow.
+Run the **Day 4** acceptance suite once you have implemented persistence:
 
-size_t is unsigned, if you go over its limit it will wrap around its max value to a tiny number, bypassing the check. If (offset > wire.size() || length > wire.size() - offset)
+```sh
+python3 tests/public/test_persistence.py --gateway ./build/gateway
+```
 
-+ A function copies 24 incoming bytes into char buffer[16]. Explain the memory-safety violation and how memory corruption might, under some conditions, lead to arbitrary code execution. Name one coding-level defense.
+**Expected starter condition:** build and Day 3 tests pass; the Day 4 tests **fail**
+until the SQLite wrapper and gateway persistence integration are implemented.
 
-The remaining 8 bytes get written past the end of the buffer, they overwrite adjacent variables, pointers and addresses. Always make sure of the capacity available befor writing into it.
+## Operating constraints
 
-+ A parser allocates std::vector<char> buffer(32) and then calls std::memcpy(buffer.data(), input, declared_length), where declared_length comes from the incoming message. Identify the buffer overflow risk and explain which checks must happen before the copy.
+Each worker must use a separate SQLite connection to the same database file
+selected via `ISO8583_DB_PATH`. Keep binding placeholders named (`:stan`, `:rrn`,
+`:day`); positional bind arguments must use per-statement constants, not magic
+numeric literals. Use the schema and correlation contract specified in the PDF.
 
-It comes from the incoming message having fewer bytes than declared_length. Make sure the destination fits and the source has enough bytes.
-
-+ A developer writes std::printf(received_text) to log an ISO 8583 field. Explain how an attacker could abuse this format-string injection mistake. Why is std::printf("%s", received_text) safer, and what additional precautions are needed when logging untrusted strings?
-
-the first one allows format specifiers that may be included inside the message and the second one has it hardcoded, so its forced to treat the whole variable as plain character data.
+All testing uses synthetic data. Never persist raw ISO messages or full PAN,
+Track 2, PIN blocks or DE55 contents.

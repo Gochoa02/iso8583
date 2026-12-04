@@ -28,7 +28,8 @@
 /root/ISO8583/build/CMakeFiles/ContinuousCoverage.dir
 /root/ISO8583/build/CMakeFiles/ContinuousMemCheck.dir
 /root/ISO8583/build/CMakeFiles/ContinuousSubmit.dir
-/root/ISO8583/build/CMakeFiles/parser_tests.dir
+/root/ISO8583/build/CMakeFiles/test_parser.dir
+/root/ISO8583/build/CMakeFiles/database.dir
 /root/ISO8583/build/CMakeFiles/test.dir
 /root/ISO8583/build/CMakeFiles/edit_cache.dir
 /root/ISO8583/build/CMakeFiles/rebuild_cache.dir

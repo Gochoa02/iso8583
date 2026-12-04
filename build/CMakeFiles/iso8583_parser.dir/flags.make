@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/root/ISO8583/include
 
-CXX_FLAGS = -Wall -Wextra -Wpedantic -Wconversion
+CXX_FLAGS = -Wall -Wextra -Wpedantic -Wconversion -std=gnu++17
 

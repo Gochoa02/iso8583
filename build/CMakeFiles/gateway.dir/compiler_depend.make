@@ -599,6 +599,7 @@ CMakeFiles/gateway.dir/src/gateway.cpp.o: /root/ISO8583/src/gateway.cpp \
   /usr/include/boost/date_time/c_time.hpp \
   /usr/include/boost/date_time/compiler_config.hpp \
   /usr/include/boost/date_time/locale_config.hpp \
+  /usr/include/boost/config/auto_link.hpp \
   /usr/include/x86_64-linux-gnu/sys/time.h \
   /usr/include/boost/shared_ptr.hpp \
   /usr/include/boost/smart_ptr/shared_ptr.hpp \
@@ -2017,6 +2018,7 @@ CMakeFiles/gateway.dir/src/main.cpp.o: /root/ISO8583/src/main.cpp \
   /usr/include/boost/date_time/c_time.hpp \
   /usr/include/boost/date_time/compiler_config.hpp \
   /usr/include/boost/date_time/locale_config.hpp \
+  /usr/include/boost/config/auto_link.hpp \
   /usr/include/x86_64-linux-gnu/sys/time.h \
   /usr/include/boost/shared_ptr.hpp \
   /usr/include/boost/smart_ptr/shared_ptr.hpp \
@@ -3237,6 +3239,7 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
   /usr/include/boost/date_time/c_time.hpp \
   /usr/include/boost/date_time/compiler_config.hpp \
   /usr/include/boost/date_time/locale_config.hpp \
+  /usr/include/boost/config/auto_link.hpp \
   /usr/include/x86_64-linux-gnu/sys/time.h \
   /usr/include/boost/shared_ptr.hpp \
   /usr/include/boost/smart_ptr/shared_ptr.hpp \
@@ -3857,8 +3860,33 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
   /usr/include/boost/asio/windows/stream_handle.hpp \
   /usr/include/boost/asio/write_at.hpp \
   /usr/include/boost/asio/impl/write_at.hpp \
-  /root/ISO8583/include/logger.hpp
+  /root/ISO8583/include/database.hpp \
+  /usr/include/sqlite3.h \
+  /root/ISO8583/include/logger.hpp \
+  /root/ISO8583/include/iso8583_parser.hpp \
+  /usr/include/c++/12/iomanip \
+  /usr/include/c++/12/locale \
+  /usr/include/c++/12/bits/locale_facets_nonio.h \
+  /usr/include/x86_64-linux-gnu/c++/12/bits/time_members.h \
+  /usr/include/x86_64-linux-gnu/c++/12/bits/messages_members.h \
+  /usr/include/libintl.h \
+  /usr/include/c++/12/bits/codecvt.h \
+  /usr/include/c++/12/bits/locale_facets_nonio.tcc \
+  /usr/include/c++/12/bits/locale_conv.h \
+  /usr/include/c++/12/bits/quoted_string.h
 
+
+/usr/include/c++/12/bits/quoted_string.h:
+
+/usr/include/c++/12/bits/locale_conv.h:
+
+/usr/include/c++/12/bits/locale_facets_nonio.tcc:
+
+/usr/include/x86_64-linux-gnu/c++/12/bits/time_members.h:
+
+/usr/include/c++/12/locale:
+
+/usr/include/c++/12/iomanip:
 
 /root/ISO8583/src/session.cpp:
 
@@ -4013,6 +4041,8 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
 /usr/include/boost/predef/os/hpux.h:
 
 /usr/include/boost/predef/library/c/cloudabi.h:
+
+/usr/include/boost/predef/detail/_cassert.h:
 
 /usr/include/boost/asio/impl/system_context.ipp:
 
@@ -4392,6 +4422,8 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
 
 /usr/include/x86_64-linux-gnu/bits/socket.h:
 
+/usr/include/libintl.h:
+
 /usr/include/x86_64-linux-gnu/bits/long-double.h:
 
 /usr/include/x86_64-linux-gnu/asm/socket.h:
@@ -4461,8 +4493,6 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
 /usr/include/boost/asio/traits/connect_member.hpp:
 
 /usr/include/c++/12/iterator:
-
-/usr/include/boost/predef/detail/_cassert.h:
 
 /usr/include/boost/asio/detail/tss_ptr.hpp:
 
@@ -4760,8 +4790,6 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
 
 /usr/include/boost/numeric/conversion/numeric_cast_traits.hpp:
 
-/usr/include/boost/predef/compiler/borland.h:
-
 /usr/include/x86_64-linux-gnu/bits/getopt_core.h:
 
 /usr/include/x86_64-linux-gnu/bits/mathcalls.h:
@@ -4809,6 +4837,8 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
 /usr/include/c++/12/ext/alloc_traits.h:
 
 /usr/include/boost/asio/detail/scheduler_thread_info.hpp:
+
+/usr/include/c++/12/bits/locale_facets_nonio.h:
 
 /usr/include/boost/asio/query.hpp:
 
@@ -5132,6 +5162,8 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
 
 /usr/include/x86_64-linux-gnu/c++/12/bits/cpu_defines.h:
 
+/usr/include/sqlite3.h:
+
 /usr/include/boost/asio/execution/bulk_guarantee.hpp:
 
 /usr/include/boost/asio/execution/allocator.hpp:
@@ -5334,6 +5366,8 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
 
 /usr/include/boost/asio/traits/schedule_free.hpp:
 
+/root/ISO8583/include/iso8583_parser.hpp:
+
 /usr/include/boost/asio/execution/receiver.hpp:
 
 /usr/include/c++/12/bits/stl_multimap.h:
@@ -5438,6 +5472,8 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
 
 /usr/include/boost/asio/detail/timer_queue.hpp:
 
+/root/ISO8583/include/database.hpp:
+
 /usr/include/boost/asio/posix/descriptor.hpp:
 
 /usr/include/c++/12/bits/stl_relops.h:
@@ -5465,6 +5501,10 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
 /usr/include/boost/asio/ip/basic_resolver_entry.hpp:
 
 /usr/include/boost/date_time/compiler_config.hpp:
+
+/usr/include/boost/predef/compiler/borland.h:
+
+/usr/include/boost/config/auto_link.hpp:
 
 /usr/include/boost/limits.hpp:
 
@@ -6094,6 +6134,8 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
 
 /usr/include/boost/asio/buffered_write_stream.hpp:
 
+/usr/include/c++/12/bits/codecvt.h:
+
 /usr/include/boost/asio/detail/base_from_completion_cond.hpp:
 
 /usr/include/boost/asio/buffers_iterator.hpp:
@@ -6117,6 +6159,8 @@ CMakeFiles/gateway.dir/src/session.cpp.o: /root/ISO8583/src/session.cpp \
 /usr/include/boost/asio/executor.hpp:
 
 /usr/include/boost/asio/generic/basic_endpoint.hpp:
+
+/usr/include/x86_64-linux-gnu/c++/12/bits/messages_members.h:
 
 /usr/include/boost/asio/generic/detail/endpoint.hpp:
 

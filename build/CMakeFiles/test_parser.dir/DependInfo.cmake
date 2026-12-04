@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/root/ISO8583/tests/parser_tests.cpp" "CMakeFiles/parser_tests.dir/tests/parser_tests.cpp.o" "gcc" "CMakeFiles/parser_tests.dir/tests/parser_tests.cpp.o.d"
+  "/root/ISO8583/tests/test_parser.cpp" "CMakeFiles/test_parser.dir/tests/test_parser.cpp.o" "gcc" "CMakeFiles/test_parser.dir/tests/test_parser.cpp.o.d"
   )
 
 # Targets to which this target links.
