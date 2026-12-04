@@ -37,15 +37,27 @@ Run the **Day 4** acceptance suite once you have implemented persistence:
 python3 tests/public/test_persistence.py --gateway ./build/gateway
 ```
 
-**Expected starter condition:** build and Day 3 tests pass; the Day 4 tests **fail**
-until the SQLite wrapper and gateway persistence integration are implemented.
+1. What is SQL injection? Explain the difference between the SQL statement and its bound parameter values,
+and why parameterized queries protect against this vulnerability.
 
-## Operating constraints
+SQL injection is when a user input is set into a SQL string manipulating the query's logic using special characters that delimit the SQL command. SQL statement is the fixed command and the bound parameter values are the separate data inputs supplied. Parametrized queries protect against this because they are treated as literal data than executable commands.
 
-Each worker must use a separate SQLite connection to the same database file
-selected via `ISO8583_DB_PATH`. Keep binding placeholders named (`:stan`, `:rrn`,
-`:day`); positional bind arguments must use per-statement constants, not magic
-numeric literals. Use the schema and correlation contract specified in the PDF.
+2. Explain the purpose of a primary key and a foreign key in a relational database. Give an example of how
+each could be used in a transaction-processing system.
 
-All testing uses synthetic data. Never persist raw ISO messages or full PAN,
-Track 2, PIN blocks or DE55 contents.
+A primary key is used to uniquely identify every row in a table and a foreign key is used to link or refer to another primary key in a different table to ensure relationships. This could be used in a refunds table, where the refund case has its own primary key and refers with a foreign key to a table on a specific transaction's primary key.
+
+3. A transaction requires two related database updates, but the second one fails. Explain atomicity and how
+COMMIT and ROLLBACK preserve a consistent result.
+
+Atomicity means that a sequence of operations succeeds completely or fails completely, nothing in between. If you need to do two updates for a single transaction, COMMIT only saves both changes if they both succeed, while ROLLBACK will undo everything if any of them fail.
+
+4. Two database clients read the same record and both attempt to update it. What is a lost update? Explain one
+database-level method of preventing it.
+
+lost update occurs when two clients read the same record simultaneously and both save changes, causing the second write to blindly overwrite the first client's update. A database prevents this using pessimistic write locking, which forces the second client to wait until the first client finishes and commits before reading or modifying the row.
+
+5. A database contains millions of transaction records. Explain how an index can speed up searches by a
+transaction reference and date, and identify one cost of maintaining indexes.
+
+An index stores columns like transaction reference and date in a sorted tree structure, allowing the database to jump directly to matching records instead of scanning millions of rows one by one. The main cost of maintaining an index is slower writes and extra disk space, because every INSERT, UPDATE, or DELETE must also update the index alongside the main table.
