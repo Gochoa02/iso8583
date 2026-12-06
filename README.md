@@ -19,18 +19,23 @@ modify a student's existing transactions database.
 ## QUESTIONS
 
 + Why can a gateway reject a request locally while an upstream authorization remains necessary for allowed requests?
+  
 The gateway can catch violations without external calls, saving latency and stream load. The upstream authorizer holds the necessary information such as balance, card status and fraud checks to approve a transaction.
 
 + Explain how backpressure differs from a transaction policy check.
+  
 Backpressure protects system stability and capacity by slowing down, queueing or rejecting load when the gateway, database or upstream is overwhelmed. A transaction policy happens regardless of how busy the system is.
 
 + Why should policy evaluation return an explicit result and reason instead of mixing database writes into every rule?
+  
 Guarantees a single consistent persistence path and separates business declines from the technical ones.
 
 
 + What is the risk of treating an SQL lookup failure as “merchant not registered”?
+  
 It masks infrastructure failures as business declines.
 
 
 + Why is a monotonic clock preferable to wall-clock time when measuring gateway latency?
+  
 Monotonic clock moves at a steady rate and never resets, bringing accurate time measurements, unlike the wall-clock time, which may be jumpy due tu syncs, leap seconds and latency.
