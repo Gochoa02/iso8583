@@ -1,36 +1,31 @@
-# Day 5 public gateway tests
+# Week 11 — Day 1: Debugging Fundamentals
 
-Run these tests from the package's `student/` directory.
-The script reuses the Python standard-library network/SQLite fixture in
-`day05_codec_only/tests/public/test_persistence.py`.
+## Contents
 
-Build your gateway and run:
+- `gateway/` — C++17 ISO 8583 gateway, CMake configuration, SQLite schema, and parser unit tests.
+- `lecture/` — GDB lecture slides (PPTX).
+- `worksheet/` — exercise instructions and five theory questions (PDF).
+- `week11/day01/test_acceptance.py` — public integration tests.
 
-    python3 public_tests/test_day05_gateway.py \
-      --gateway ./day05_codec_only/build/gateway
+## Prerequisites
 
-Run one scenario with `--case amount`, `--case luhn`, `--case merchant`,
-`--case allowed`, `--case fragments`, `--case precedence`, `--case missing`,
-or `--case bad_bitmap`.
+Linux or the course development container with C++17, CMake, Boost headers, SQLite3 development files, Python 3 and GDB.
 
-The tests create temporary databases and loopback sockets. They do not
-modify a student's existing transactions database.
+## Build
 
-## QUESTIONS
+```bash
+cmake -S gateway -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build -j2
+ctest --test-dir build --output-on-failure
+```
 
-+ Why can a gateway reject a request locally while an upstream authorization remains necessary for allowed requests?
-The gateway can catch violations without external calls, saving latency and stream load. The upstream authorizer holds the necessary information such as balance, card status and fraud checks to approve a transaction.
+## Public acceptance tests
 
-+ Explain how backpressure differs from a transaction policy check.
-Backpressure protects system stability and capacity by slowing down, queueing or rejecting load when the gateway, database or upstream is overwhelmed. A transaction policy happens regardless of how busy the system is.
+```bash
+python3 week11/day01/test_acceptance.py build/gateway gateway/schema.sql --scenario normal
+python3 week11/day01/test_acceptance.py build/gateway gateway/schema.sql --scenario local
+```
 
-+ Why should policy evaluation return an explicit result and reason instead of mixing database writes into every rule?
-Guarantees a single consistent persistence path and separates business declines from the technical ones.
+One of the acceptance scenarios is intentionally failing in the starting version. Do not modify the provided tests to force a passing result. Follow the worksheet instructions and submit the corrected source with `DEBUG_REPORT.md`.
 
-
-+ What is the risk of treating an SQL lookup failure as “merchant not registered”?
-It masks infrastructure failures as business declines.
-
-
-+ Why is a monotonic clock preferable to wall-clock time when measuring gateway latency?
-Monotonic clock moves at a steady rate and never resets, bringing accurate time measurements, unlike the wall-clock time, which may be jumpy due tu syncs, leap seconds and latency.
+No remote repository or cloud service is required to run this project.
